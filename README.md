@@ -4,9 +4,11 @@
 
 # WP Staging Desktop
 
-### Turn a live WordPress site into a local development environment in minutes.
+### Run WordPress, PHP frameworks and static sites locally
 
-Clone a production website to your own machine, test risky changes safely, and switch PHP versions per site, all locally. **Free to use, not a trial. No manual Docker setup, no host lock-in, no account required to start.**
+Create a WordPress site or restore a downloaded backup **for free**. With **Developer or Agency**, you can also use your preferred PHP framework or turn a WordPress site into static HTML.
+
+Open your project in Claude Code, Codex or Cursor. Give your AI coding agent the local URL and check its changes in your browser.
 
 [![Download Free](https://img.shields.io/badge/Download-Free-2ea44f?style=for-the-badge)](https://github.com/wp-staging/wp-staging-desktop/releases/latest)
 &nbsp;
@@ -28,7 +30,25 @@ Clone a production website to your own machine, test risky changes safely, and s
 
 </div>
 
-Most WordPress work starts with an existing live site, not a blank install. Getting that site onto your computer safely is the slow, error-prone part: exporting databases, copying files, replacing URLs, fixing environment mismatches. WP Staging Desktop does it from a single portable backup file in about a minute.
+## Run a PHP project without WordPress
+
+With a **Developer or Agency** license, choose **Add Site → Plain PHP site**. Desktop sets up PHP, a web server, HTTPS and an empty database. Bring your own PHP code or use a framework such as Laravel, Symfony, CodeIgniter or CakePHP.
+
+Install your project’s dependencies and configure the web server to serve the framework’s public directory. For Laravel and Symfony, that’s `public/`. Use local credentials for your database and any external services.
+
+## Turn a WordPress site into a static website
+
+Edit your pages in WordPress. With **Developer or Agency**, open the running site in Desktop and choose **Overview → Export static website**. Upload the exported HTML, CSS, JavaScript and media files to a static host. You can keep editing the local WordPress site and export it again when you make changes.
+
+WordPress search, comments, forms and login need a server and won’t work in the static copy.
+
+## Test a change with your AI coding agent
+
+Suppose a search for a product that doesn’t exist returns your entire catalog. Open the local project in your coding tool and give it a task like this.
+
+> Write a test that expects zero results for a product name that doesn’t exist. Run it, fix the search and run it again.
+
+Open the local site in your browser. Try a made-up name, then search for a product you know is there.
 
 ## ⭐ Clone a production site to your machine, for free
 
@@ -41,7 +61,13 @@ From live site to local copy in four steps. Free, no account needed:
 | **3. Pick the `.wpstg` file** | Select the backup from your disk. (Pro can import straight from a backup URL.) |
 | **4. Your site is ready** | Open it in the browser, or jump into `wp-admin` with **one-click auto-login**. |
 
-The restored site runs locally with its real files, database, plugins, themes, and uploads. It is a true copy of production that you can break, test, and rebuild without ever touching the live website.
+The restored site runs locally with its files, database, plugins, themes and uploads.
+
+### Test a backup in Sandbox
+
+New WordPress sites and backup restores start with **Sandbox** on by default. It blocks the site’s outbound internet access, so plugins can’t call live payment or shipping services. Mailpit catches outgoing email. If Mailpit is off, the site discards the messages.
+
+Use the **Sandbox** switch on **Overview** when you need to download updates. **Pull from production** starts online. Sandbox is unavailable for plain PHP sites and sites with an external database.
 
 <div align="center">
 
@@ -59,7 +85,7 @@ The restored site runs locally with its real files, database, plugins, themes, a
 - 🐳 **Docker you actually own.** Standard containers with readable docker-compose files that are yours to edit and reuse.
 - 📴 **Works offline.** After install, your local work keeps going without any remote service.
 - 🗂️ **Everything in one place.** Production copies, restored backups, compatibility tests, and clean installs, side by side.
-- 🤖 **A real sandbox for AI coding agents.** Give Claude, Codex, or Cursor an actual running WordPress site to inspect, edit, and rebuild, instead of guessing from static files.
+- 🤖 **Automate setup with WP Staging CLI.** With Developer or Agency, run `wpstaging add app.local --skip-wordpress` to create a PHP site from the terminal.
 
 <div align="center">
 
@@ -71,7 +97,7 @@ The restored site runs locally with its real files, database, plugins, themes, a
 
 ## Free vs Pro
 
-The free version is a **complete local development tool, not a trial.** Every local site runs with one-click `wp-admin` auto-login, PHP switching, and reset, with no license required. WP Staging Pro adds remote, production-connected workflows on top.
+Create and restore local WordPress sites, switch PHP versions and sign in to `wp-admin` for free. Developer and Agency also include plain PHP sites and WP Staging CLI.
 
 <div align="center">
 
@@ -81,12 +107,16 @@ The free version is a **complete local development tool, not a trial.** Every lo
 
 </div>
 
-| Feature | Desktop (Free) | Desktop + WP Staging Pro |
+| Feature | Desktop (Free) | Developer or Agency |
 |---|:---:|:---:|
 | Create local WordPress sites | ✅ | ✅ |
 | Switch PHP versions per site | ✅ | ✅ |
 | Docker-based local environments | ✅ | ✅ |
 | Restore local `.wpstg` backups | ✅ | ✅ |
+| Isolate a WordPress site with Sandbox | ✅ | ✅ |
+| Export a site as static HTML | — | ✅ |
+| Create PHP sites without WordPress | — | ✅ |
+| Automate site creation with WP Staging CLI | — | ✅ |
 | Import a backup from a URL | — | ✅ |
 | Connect to a live site and pull its data | — | ✅ |
 | Deploy local changes to production | — | Push coming soon |
@@ -151,7 +181,7 @@ WP Staging Desktop uses the same backup and restore engine as the [WP Staging pl
 | | |
 |---|---|
 | **[WP Staging plugin](https://wordpress.org/plugins/wp-staging/)** | Free on wordpress.org. Creates the portable `.wpstg` backups on your live site, the starting point of the clone workflow. |
-| **WP Staging Desktop** | This app. Turns those backups into running local WordPress sites. |
+| **WP Staging Desktop** | Manage local WordPress sites and PHP projects in one app. |
 | **[WP Staging Pro](https://wp-staging.com)** | Connects local development to production: pull live data, remote backups, cloud workflows. Bundled Pro plugin included. |
 | **[WP Staging CLI](https://github.com/wp-staging/wp-staging-cli-release)** | The engine under Desktop, also usable standalone for scripted site creation in CI and AI agent workflows. |
 
@@ -170,7 +200,7 @@ Use of the official application is governed by the [End User License Agreement](
 
 <div align="center">
 
-**Bring your WordPress production sites to your local machine.**
+**Start your next local project.**
 
 [![Download Free](https://img.shields.io/badge/Download-Free-2ea44f?style=for-the-badge)](https://github.com/wp-staging/wp-staging-desktop/releases/latest)
 
