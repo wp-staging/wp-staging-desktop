@@ -65,7 +65,9 @@ The restored site runs locally with its files, database, plugins, themes and upl
 
 ### Test a backup in Sandbox
 
-New WordPress sites and backup restores start with **Sandbox** on by default. It blocks the site’s outbound internet access, so plugins can’t call live payment or shipping services. Mailpit catches outgoing email. If Mailpit is off, the site discards the messages.
+**Sandbox** is on by default for new WordPress sites and when you reset a site with a backup. It blocks outbound connections except to hosts you explicitly allow. Mailpit catches outgoing email. If Mailpit is off, the site discards it.
+
+A standalone `wpstaging restore` leaves the site’s Sandbox settings unchanged. Enable Sandbox and check allowed hosts before you restore.
 
 Use the **Sandbox** switch on **Overview** when you need to download updates. **Pull from production** starts online. Sandbox is unavailable for plain PHP sites and sites with an external database.
 
