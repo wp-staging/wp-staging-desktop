@@ -1,3 +1,16 @@
+## v1.9.0 (2026-12-31)
+
+- **New:** A short in-app question asks happy users for a GitHub star and others for feedback (#260).
+- **New:** Sites can now run in the sandbox, so a restored backup cannot send real email or reach the internet. New sites start in it (#264).
+- **New:** The site row menu now offers Open wp-admin, which signs you in with the one-click auto-login link (#277).
+- **Enh:** Results and errors now show next to the action or in the terminal, not in a popup over the middle of the window (#260).
+- **Enh:** Desktop now updates older engines to v1.21.0 or newer at startup so you can use Sandbox (#283).
+- **Fix:** On Mac the app logo no longer sits right against the window buttons (#249).
+- **Fix:** Restoring an encrypted backup now shows a clear message on how to restore it (#259).
+- **Fix:** The app no longer shows Docker as stopped or not installed when the Docker check is slow (#263).
+- **Dev:** The app now tells the engine its version, so a later engine can keep the old behavior for older app releases (#269).
+- **Dev:** Regenerating the screenshots on another Mac now marks only the ones that really changed (#258).
+
 ## v1.8.0 (2026-11-02)
 
 - **New:** Create a plain PHP site without WordPress (#227).

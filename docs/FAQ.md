@@ -69,7 +69,7 @@ The file is saved under your own user folder, so no administrator password is ne
 - macOS / Linux: `~/.local/bin/wpstaging`
 - Windows: `%LOCALAPPDATA%\Programs\wpstaging\wpstaging.exe`
 
-After this one-time step, the main app opens. If `wpstaging` is already on your computer, the app uses your existing copy and skips this step. If that copy is older than v1.16.0, the app replaces it with a new version in the same place. If the copy is in a system folder, the app asks for your administrator password.
+If you already have `wpstaging` v1.21.0 or newer, Desktop uses it and skips the download. If you have an older version, Desktop downloads the latest engine and replaces your copy in the same place before opening the main app. If the copy is in a system folder, the app asks for your administrator password.
 
 <a name="q8b"></a>
 **Q8b: What if the wpstaging engine file is deleted or missing?**  
@@ -209,6 +209,20 @@ Your PHP code can read the database settings with `getenv()`: `DB_HOST`, `DB_NAM
 - This needs wpstaging engine v1.17.0 or newer. With an older engine, the **Plain PHP site** option does not show.
 - This needs a paid license. On the free tier, the **Plain PHP site** option shows a **Pro** badge and an upgrade panel.
 
+<a name="q21f"></a>
+**Q21f: Can I stop a restored site from sending real email or calling live services?**  
+**A21f:**
+Yes. A new site starts in the **Sandbox**. A site in the sandbox cannot reach the internet, and all its email goes to Mailpit. So the local copy of a live site cannot email real customers or call live payment and shipping services.
+
+- When you create a site, the **Sandbox** switch is on, so a restored site is safe before it runs for the first time. Turn it off to keep the internet on, for example to install plugins from WordPress.org. **Pull from production** keeps the internet on, because the pull needs it.
+- When you reset a site, the **Sandbox** switch shows the current state. With a backup it turns on. Change it to turn the sandbox on or off.
+- To change it on an existing site, open the site detail page and use the **Sandbox** switch on the **Overview** tab. The site must be running. Its containers restart, so the site is offline for a few seconds.
+- The Sites list shows the label **Sandboxed** on these sites.
+- If you turn off Mailpit on a site in the sandbox, all its email is dropped.
+- A site in the sandbox cannot download anything. Turn off Sandbox first to switch the WordPress version or to install WP Staging Pro. When the app installs WP Staging Pro on all sites, it skips sandboxed sites and lists them.
+- Sandbox is not available for a plain PHP site or a site that uses an external database.
+- Sandbox requires engine v1.21.0 or newer. Desktop updates older engines automatically at startup.
+
 <a name="q22"></a>
 **Q22: Where are my sites stored?**  
 **A22:**
@@ -231,7 +245,7 @@ On the site card, click **Open**. The app opens the site URL in your default bro
 <a name="q24"></a>
 **Q24: How do I log in to wp-admin?**  
 **A24:**
-On the site detail page, click **Open wp-admin**. The credentials are shown on the same page under **Admin user** and **Admin password**.
+On the site detail page, or in a site row's **...** menu, click **Open wp-admin**. When the site supports it, the app signs you in with a one-click auto-login link. On the detail page the credentials are also shown under **Admin user** and **Admin password**.
 
 <a name="q25"></a>
 **Q25: Can I see emails sent by my local site?**  
@@ -538,4 +552,4 @@ The app refreshes the list from the internet when it starts and every six hours 
 
 ---
 
-**Last Updated:** 2026-10-30 15:03:43 UTC
+**Last Updated:** 2026-12-31 09:47:47 UTC
